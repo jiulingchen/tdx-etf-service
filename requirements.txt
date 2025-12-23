@@ -1,0 +1,17 @@
+# 基础依赖
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+websockets>=12.0  # WebSocket 支持库（uvicorn[standard] 应该包含，但显式声明确保安装）
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+orjson>=3.10.0
+
+# 数据压缩支持（可选，但推荐安装以获得最佳性能）
+zstandard>=0.22.0  # zstd压缩库（性能最好）
+# 如果无法安装zstandard，可以使用: pip install zstd
+# gzip是Python标准库，无需额外安装
+
+# 引用共享基础设施模块（需要先安装）
+# 安装方式: pip install -e ../tdx-common-infra
+# 或者直接使用路径引用（开发环境）
+
